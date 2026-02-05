@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pelulandia. La peluquería infantil más divertida. Sillas de coches, juegos y mucha paciencia. ¡El primer corte sin llantos!">
+    <title>Pelulandia | Diversión y Cortes</title>
+    
+    <!-- Google Fonts: Fredoka (Rounded) + Nunito (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- VARIABLES & RESET --- */
+        :root {
+            --blue: #4CC9F0;
+            --blue-light: #BDE0FE;
+            --purple: #7209B7;
+            --pink: #F72585;
+            --yellow: #FFD60A;
+            --white: #FFFFFF;
+            --text: #3A0CA3;
+            
+            --font-title: 'Fredoka', cursive;
+            --font-body: 'Nunito', sans-serif;
+            
+            --radius-btn: 50px;
+            --radius-card: 30px;
+            --shadow: 0 8px 0 rgba(0,0,0,0.15);
+            --shadow-hover: 0 4px 0 rgba(0,0,0,0.15);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--blue);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+            /* Patrón de lunares sutil */
+            background-image: radial-gradient(rgba(255,255,255,0.2) 15%, transparent 16%),
+                              radial-gradient(rgba(255,255,255,0.2) 15%, transparent 16%);
+            background-size: 60px 60px;
+            background-position: 0 0, 30px 30px;
+        }
+
+        /* --- CLOUD ANIMATION --- */
+        .cloud-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .cloud {
+            position: absolute;
+            background: rgba(255,255,255,0.3);
+            border-radius: 100px;
+            animation: float-cloud linear infinite;
+        }
+        
+        .cloud::after, .cloud::before {
+            content: '';
+            position: absolute;
+            background: inherit;
+            border-radius: 50%;
+        }
+        
+        /* Forma de nube más compleja */
+        .cloud::after { width: 50%; height: 150%; top: -75%; left: 10%; }
+        .cloud::before { width: 40%; height: 120%; top: -60%; right: 15%; }
+        
+        @keyframes float-cloud {
+            from { transform: translateX(-300px); }
+            to { transform: translateX(110vw); }
+        }
+
+        /* --- UTILITIES --- */
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .section-padding { padding: 80px 0; }
+        
+        /* Separadores de Olas (SVG) */
+        .wave-separator {
+            width: 100%;
+            line-height: 0;
+            direction: ltr;
+        }
+        .wave-separator svg { width: 100%; height: auto; }
+
+        h1, h2, h3 {
+            font-family: var(--font-title);
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: var(--white);
+            text-shadow: 4px 4px 0 var(--purple);
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            color: var(--purple);
+            margin-bottom: 0;
+            background: #fff;
+            display: inline-block;
+            padding: 10px 40px;
+            border-radius: 50px;
+            transform: rotate(-2deg);
+            box-shadow: 5px 5px 0 rgba(0,0,0,0.1);
+            border: 3px solid var(--purple);
+        }
+        
+        .center-wrapper { text-align: center; margin-bottom: 4rem; position: relative; z-index: 2; }
+
+        p { font-size: 1.1rem; margin-bottom: 1rem; font-weight: 700; }
+
+        a { text-decoration: none; color: inherit; }
+        img { width: 100%; display: block; border-radius: var(--radius-card); }
+
+        /* --- BUTTONS --- */
+        .btn-fun {
+            display: inline-block;
+            background-color: var(--yellow);
+            color: var(--purple);
+            font-family: var(--font-title);
+            font-size: 1.2rem;
+            padding: 15px 40px;
+            border-radius: var(--radius-btn);
+            border: 4px solid #fff;
+            box-shadow: 0 6px 0 var(--purple);
+            transition: var(--transition);
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            top: 0;
+        }
+
+        .btn-fun:hover {
+            top: 2px;
+            box-shadow: 0 4px 0 var(--purple);
+            background-color: #FFEE93;
+        }
+        
+        .btn-fun:active {
+            top: 6px;
+            box-shadow: 0 0 0 var(--purple);
+        }
+        
+        .btn-pink {
+            background-color: var(--pink);
+            color: #fff;
+            box-shadow: 0 6px 0 #9D0208;
+        }
+        
+        .btn-pink:hover {
+            box-shadow: 0 4px 0 #9D0208;
+            background-color: #FF4D9E;
+        }
+        .btn-pink:active {
+            box-shadow: 0 0 0 #9D0208;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            background-color: #fff;
+            padding: 1rem 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-radius: 0 0 30px 30px;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-title);
+            font-size: 2rem;
+            color: var(--pink);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1001;
+        }
+        
+        .logo span {
+            background: var(--yellow);
+            color: var(--purple);
+            padding: 2px 10px;
+            border-radius: 15px;
+            font-size: 1rem;
+            transform: rotate(5deg);
+            border: 2px solid var(--purple);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-weight: 800;
+            color: var(--text);
+            font-size: 1.1rem;
+            transition: color 0.2s;
+        }
+        
+        .nav-link:hover { color: var(--pink); }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            z-index: 1001;
+        }
+        
+        .bar {
+            width: 30px;
+            height: 4px;
+            background-color: var(--purple);
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        /* Mobile Menu */
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 0; right: -100%;
+                width: 80%; height: 100vh;
+                background: #fff;
+                flex-direction: column;
+                justify-content: center;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+                transition: 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            }
+            .nav-menu.active { right: 0; }
+            .hamburger { display: flex; }
+            .hamburger.active .bar:nth-child(1) { transform: rotate(45deg) translate(8px, 6px); }
+            .hamburger.active .bar:nth-child(2) { opacity: 0; }
+            .hamburger.active .bar:nth-child(3) { transform: rotate(-45deg) translate(7px, -5px); }
+            
+            h1 { font-size: 2.5rem; }
+        }
+
+        /* --- HERO --- */
+        .hero {
+            padding: 80px 0 120px; /* Extra padding bottom for wave */
+            display: flex;
+            align-items: center;
+            min-height: 85vh;
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        @media (min-width: 768px) {
+            .hero-grid { grid-template-columns: 1.1fr 0.9fr; }
+        }
+
+        .hero-text {
+            background: rgba(255,255,255,0.25);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 40px;
+            border: 4px solid #fff;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .hero-text p { 
+            color: #fff; 
+            text-shadow: 1px 1px 0 rgba(0,0,0,0.2); 
+            margin-bottom: 2rem; 
+            font-size: 1.3rem; 
+        }
+
+        .hero-img-wrapper {
+            position: relative;
+        }
+        
+        .hero-img {
+            border: 8px solid #fff;
+            box-shadow: 10px 10px 0 rgba(0,0,0,0.15);
+            transform: rotate(3deg);
+            animation: float-hero 4s infinite ease-in-out;
+            object-fit: cover;
+            height: 400px;
+        }
+        
+        @keyframes float-hero {
+            0%, 100% { transform: translateY(0) rotate(3deg); }
+            50% { transform: translateY(-20px) rotate(3deg); }
+        }
+        
+        .sticker {
+            position: absolute;
+            width: 100px;
+            z-index: 2;
+            filter: drop-shadow(3px 3px 0 rgba(0,0,0,0.2));
+            transition: transform 0.2s;
+        }
+        .sticker:hover { transform: scale(1.1) rotate(10deg) !important; }
+        
+        .st-1 { top: -30px; right: -30px; transform: rotate(15deg); }
+        .st-2 { bottom: -40px; left: -20px; transform: rotate(-10deg); width: 120px; }
+
+        /* --- FEATURES --- */
+        .features-section {
+            background-color: #fff;
+            position: relative;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .feature-item {
+            padding: 1rem;
+            transition: transform 0.3s;
+        }
+        
+        .feature-item:hover { transform: translateY(-10px); }
+
+        .icon-circle {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            border: 6px solid;
+            background: #fff;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .feature-item:hover .icon-circle { transform: rotate(15deg) scale(1.1); }
+        
+        .bg-1 { border-color: var(--yellow); color: var(--text); background: #FFF9DB; box-shadow: 6px 6px 0 var(--yellow); }
+        .bg-2 { border-color: var(--pink); color: var(--text); background: #FFE0ED; box-shadow: 6px 6px 0 var(--pink); }
+        .bg-3 { border-color: var(--purple); color: var(--text); background: #EBD9F7; box-shadow: 6px 6px 0 var(--purple); }
+
+        .feature-item h3 { font-size: 1.6rem; color: var(--purple); margin-bottom: 0.8rem; }
+        .feature-item p { color: #666; font-size: 1.05rem; line-height: 1.5; }
+
+        /* --- SERVICES --- */
+        .services-section {
+            padding-bottom: 120px;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .service-card {
+            background: #fff;
+            border-radius: var(--radius-card);
+            padding: 2rem;
+            text-align: center;
+            border: 5px solid var(--purple);
+            box-shadow: 10px 10px 0 rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover { 
+            transform: translateY(-10px) rotate(1deg); 
+            box-shadow: 15px 15px 0 rgba(0,0,0,0.1);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: -50px; left: -50px;
+            width: 100px; height: 100px;
+            background: rgba(0,0,0,0.03);
+            border-radius: 50%;
+            transition: 0.5s;
+        }
+        
+        .service-card:hover::before { transform: scale(5); }
+
+        .service-card:nth-child(2) { border-color: var(--pink); transform: rotate(-2deg); }
+        .service-card:nth-child(2):hover { transform: translateY(-10px) rotate(-3deg); }
+        
+        .service-card:nth-child(3) { border-color: var(--yellow); }
+
+        .service-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+            position: relative;
+        }
+
+        .price-badge {
+            background: var(--purple);
+            color: #fff;
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 900;
+            font-size: 1.3rem;
+            margin-top: 1.5rem;
+            transform: rotate(-3deg);
+            box-shadow: 3px 3px 0 rgba(0,0,0,0.2);
+            transition: 0.3s;
+        }
+        
+        .service-card:hover .price-badge { transform: rotate(0deg) scale(1.1); }
+        
+        .service-card:nth-child(2) .price-badge { background: var(--pink); }
+        .service-card:nth-child(3) .price-badge { background: var(--yellow); color: var(--text); }
+
+        /* --- TESTIMONIALS (Papás Felices) --- */
+        .testimonials-section {
+            background-color: #fff;
+            position: relative;
+        }
+        
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .review-card {
+            background: var(--blue-light);
+            padding: 2rem;
+            border-radius: 30px;
+            position: relative;
+        }
+        
+        .review-card::after {
+            content: '"';
+            position: absolute;
+            top: 10px; right: 30px;
+            font-size: 5rem;
+            color: rgba(255,255,255,0.5);
+            font-family: var(--font-title);
+        }
+        
+        .review-text { font-style: italic; color: var(--text); margin-bottom: 1.5rem; }
+        .review-author { font-weight: 900; color: var(--purple); }
+        .stars { color: var(--yellow); font-size: 1.2rem; margin-bottom: 0.5rem; text-shadow: 1px 1px 0 rgba(0,0,0,0.1); }
+
+        /* --- GALLERY --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            border: 6px solid #fff;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.3s;
+            position: relative;
+        }
+        
+        .gallery-item img { 
+            width: 100%; 
+            height: 220px; 
+            object-fit: cover; 
+            transition: 0.5s;
+        }
+        
+        .gallery-item:hover { transform: scale(1.05); z-index: 2; }
+        
+        .gallery-item::after {
+            content: '🔍';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            font-size: 2rem;
+            transition: 0.3s;
+            text-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+        
+        .gallery-item:hover::after { transform: translate(-50%, -50%) scale(1); }
+        .gallery-item:hover img { filter: brightness(0.7); }
+        
+        .gallery-item:nth-child(odd) { transform: rotate(2deg); }
+        .gallery-item:nth-child(even) { transform: rotate(-2deg); }
+        .gallery-item:nth-child(odd):hover { transform: rotate(0) scale(1.05); }
+        .gallery-item:nth-child(even):hover { transform: rotate(0) scale(1.05); }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--purple);
+            color: #fff;
+            text-align: center;
+            padding: 3rem 0 5rem;
+        }
+        
+        .footer-logo { font-family: var(--font-title); font-size: 3rem; margin-bottom: 1rem; color: var(--yellow); text-shadow: 3px 3px 0 rgba(0,0,0,0.2); }
+        
+        .footer-info p { font-weight: 400; margin-bottom: 0.5rem; font-size: 1.2rem; }
+        
+        .copyright {
+            margin-top: 3rem;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* --- WHATSAPP --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: #fff;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border: 4px solid #fff;
+            transition: all 0.3s;
+            z-index: 999;
+            animation: bounce-btn 2s infinite;
+        }
+
+        .whatsapp-float:hover { transform: scale(1.1); }
+        .whatsapp-float svg { width: 40px; height: 40px; fill: white; }
+        
+        @keyframes bounce-btn {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+
+        /* --- LIGHTBOX --- */
+        .lightbox {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(114, 9, 183, 0.9);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .lightbox.active { display: flex; opacity: 1; }
+        
+        .lightbox img {
+            max-width: 90%;
+            max-height: 80vh;
+            border: 8px solid #fff;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: 20px; right: 30px;
+            color: #fff;
+            font-size: 3rem;
+            cursor: pointer;
+            font-family: var(--font-title);
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* --- SCROLL REVEAL ANIMATIONS --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+
+    </style>
+</head>
+<body>
+
+    <!-- CLOUDS BG -->
+    <div class="cloud-bg">
+        <div class="cloud" style="width: 200px; height: 80px; top: 10%; left: -200px; animation-duration: 25s;"></div>
+        <div class="cloud" style="width: 150px; height: 60px; top: 30%; left: -150px; animation-duration: 35s; animation-delay: 5s;"></div>
+        <div class="cloud" style="width: 250px; height: 100px; top: 60%; left: -250px; animation-duration: 40s; animation-delay: 2s;"></div>
+        <div class="cloud" style="width: 180px; height: 70px; top: 80%; left: -180px; animation-duration: 30s; animation-delay: 8s;"></div>
+    </div>
+
+    <!-- NAV -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">Pelulandia <span>KIDS</span></div>
+            
+            <!-- Mobile Menu Button -->
+            <div class="hamburger" id="hamburger">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+
+            <div class="nav-menu" id="nav-menu">
+                <a href="#inicio" class="nav-link">Inicio</a>
+                <a href="#servicios" class="nav-link">Cortes</a>
+                <a href="#papas" class="nav-link">Opiniones</a>
+                <a href="#galeria" class="nav-link">Fotos</a>
+                <a href="https://wa.me/5491111111111" class="btn-fun" style="font-size: 0.9rem; padding: 10px 25px;">Reservar</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header id="inicio" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text reveal active">
+                <h1>¡Adiós miedo,<br>hola diversión!</h1>
+                <p>La primera peluquería donde cortarse el pelo es un juego. Sillas de coches, tablets y premios al final.</p>
+                <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                    <a href="#servicios" class="btn-fun">Ver Cortes</a>
+                    <a href="https://wa.me/5491111111111" class="btn-fun btn-pink">Reservar</a>
+                </div>
+            </div>
+            <div class="hero-img-wrapper reveal active reveal-delay-2">
+                <!-- Sticker 1 -->
+                <svg class="sticker st-1" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="45" fill="#FFD60A" stroke="white" stroke-width="5"/>
+                    <text x="50" y="55" font-family="Fredoka" font-size="20" fill="#7209B7" text-anchor="middle" dominant-baseline="middle">WOW!</text>
+                </svg>
+                <!-- Sticker 2 -->
+                <svg class="sticker st-2" viewBox="0 0 120 60">
+                    <rect x="5" y="5" width="110" height="50" rx="25" fill="#F72585" stroke="white" stroke-width="5"/>
+                    <text x="60" y="35" font-family="Fredoka" font-size="16" fill="white" text-anchor="middle" dominant-baseline="middle">SIN LLANTOS</text>
+                </svg>
+                
+                <img src="https://images.unsplash.com/photo-1622296089863-eb7fc530daa8?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Niño feliz cortándose el pelo" class="hero-img">
+            </div>
+        </div>
+    </header>
+
+    <!-- WAVE SEPARATOR -->
+    <div class="wave-separator">
+        <svg viewBox="0 0 1440 120" fill="#ffffff" xmlns="http://www.w3.org/2000/svg"><path d="M0,64L48,80C96,96,192,128,288,128C384,128,480,96,576,85.3C672,75,768,85,864,96C960,107,1056,117,1152,112C1248,107,1344,85,1392,74.7L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>
+    </div>
+
+    <!-- FEATURES -->
+    <section class="section-padding features-section">
+        <div class="container">
+            <div class="center-wrapper reveal">
+                <h2>¿Por qué Pelulandia?</h2>
+                <p style="margin-top: 10px; color: #666;">Diseñado por expertos en paciencia</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-item reveal reveal-delay-1">
+                    <div class="icon-circle bg-1">🚗</div>
+                    <h3>Sillas Divertidas</h3>
+                    <p>Olvídate de las sillas aburridas. Aquí se sientan en coches de carreras, aviones o motos.</p>
+                </div>
+                <div class="feature-item reveal reveal-delay-2">
+                    <div class="icon-circle bg-2">🎮</div>
+                    <h3>Zona Gamer</h3>
+                    <p>Cada estación tiene su propia tablet con juegos y dibujos animados favoritos.</p>
+                </div>
+                <div class="feature-item reveal reveal-delay-3">
+                    <div class="icon-circle bg-3">🏅</div>
+                    <h3>Premio Final</h3>
+                    <p>Nadie se va con las manos vacías. Diploma de valentía y una golosina al terminar.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WAVE SEPARATOR INVERTED -->
+    <div class="wave-separator" style="transform: rotate(180deg); margin-top: -2px;">
+        <svg viewBox="0 0 1440 120" fill="#ffffff" xmlns="http://www.w3.org/2000/svg"><path d="M0,64L48,80C96,96,192,128,288,128C384,128,480,96,576,85.3C672,75,768,85,864,96C960,107,1056,117,1152,112C1248,107,1344,85,1392,74.7L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>
+    </div>
+
+    <!-- SERVICES -->
+    <section id="servicios" class="section-padding services-section">
+        <div class="container">
+            <div class="center-wrapper reveal">
+                <h2>Menú de Cortes</h2>
+                <p style="color: #fff; margin-top: 10px;">¡Elige tu aventura!</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- Card 1 -->
+                <div class="service-card reveal reveal-delay-1">
+                    <div style="font-size: 3.5rem; margin-bottom: 15px;">👶</div>
+                    <h3>Mi Primer Corte</h3>
+                    <p>Una experiencia suave. Incluye certificado oficial + sobrecito con su primer mechón de recuerdo.</p>
+                    <span class="price-badge">$2500</span>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="service-card reveal reveal-delay-2">
+                    <div style="font-size: 3.5rem; margin-bottom: 15px;">🦸‍♂️</div>
+                    <h3>Estilo Superhéroe</h3>
+                    <p>Corte moderno a máquina o tijera. Opcional: dibujo tribal simple o spray de color lavable.</p>
+                    <span class="price-badge">$3000</span>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="service-card reveal reveal-delay-3">
+                    <div style="font-size: 3.5rem; margin-bottom: 15px;">👸</div>
+                    <h3>Peinado Princesa</h3>
+                    <p>Trenzas mágicas, mucho brillo, spray de colores fantasía y manicura exprés divertida.</p>
+                    <span class="price-badge">$3500</span>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 4rem;" class="reveal">
+                <a href="https://wa.me/5491111111111" class="btn-fun btn-pink">Agendar Turno Ahora</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- WAVE SEPARATOR -->
+    <div class="wave-separator">
+        <svg viewBox="0 0 1440 120" fill="#ffffff" xmlns="http://www.w3.org/2000/svg"><path d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>
+    </div>
+
+    <!-- TESTIMONIALS (Papás Felices) -->
+    <section id="papas" class="section-padding testimonials-section">
+        <div class="container">
+            <div class="center-wrapper reveal">
+                <h2>Papás Felices</h2>
+                <p style="color: #666; margin-top: 10px;">Lo que dicen de nosotros</p>
+            </div>
+            
+            <div class="reviews-grid">
+                <div class="review-card reveal reveal-delay-1">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Increíble. Mi hijo lloraba en todas las peluquerías, pero aquí ni se enteró. Estaba hipnotizado con el cochecito."</p>
+                    <p class="review-author">— Mamá de Leo (3 años)</p>
+                </div>
+                <div class="review-card reveal reveal-delay-2">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"La paciencia que tienen es de otro planeta. El corte quedó precioso y mi hija salió feliz con su diploma."</p>
+                    <p class="review-author">— Papá de Sofi (5 años)</p>
+                </div>
+                <div class="review-card reveal reveal-delay-3">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Muy limpio, colorido y los peluqueros son súper amables. El detalle del mechón en el primer corte nos encantó."</p>
+                    <p class="review-author">— Mamá de Benja (1 año)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WAVE SEPARATOR INVERTED FOR GALLERY -->
+    <div class="wave-separator" style="transform: rotate(180deg); margin-top: -2px;">
+        <svg viewBox="0 0 1440 120" fill="#ffffff" xmlns="http://www.w3.org/2000/svg"><path d="M0,32L48,37.3C96,43,192,53,288,80C384,107,480,149,576,149.3C672,149,768,107,864,96C960,85,1056,107,1152,112C1248,117,1344,107,1392,101.3L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>
+    </div>
+
+    <!-- GALLERY -->
+    <section id="galeria" class="section-padding gallery">
+        <div class="container">
+            <div class="center-wrapper reveal">
+                <h2 style="color: var(--white); background: var(--pink); border: 3px solid #fff;">Nuestros Amiguitos</h2>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1599351431202-6e0005a74125?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Niño sonriendo con corte nuevo">
+                </div>
+                <div class="gallery-item reveal reveal-delay-2" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Niña feliz en la peluquería">
+                </div>
+                <div class="gallery-item reveal reveal-delay-3" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Niño jugando">
+                </div>
+                <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1621217354906-8d48858d447f?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Niña con trenzas">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <div class="wave-separator">
+        <svg viewBox="0 0 1440 320" fill="#7209B7" xmlns="http://www.w3.org/2000/svg"><path fill-opacity="1" d="M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>
+    </div>
+    <footer>
+        <div class="container">
+            <div class="footer-logo">Pelulandia</div>
+            <div class="footer-info">
+                <p>📍 Calle de la Alegría 123, Ciudad de los Niños</p>
+                <p>⏰ Lunes a Sábado: 10am - 7pm</p>
+                <p>📞 +54 9 11 1111-1111</p>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Pelulandia Kids. Diseño mágico por <a href="https://www.trescientospesos.com" style="color: var(--yellow); text-decoration: underline;">trescientospesos.com</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP -->
+    <a href="https://wa.me/5491111111111" class="whatsapp-float" aria-label="Chat de WhatsApp">
+        <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+    </a>
+
+    <!-- LIGHTBOX MODAL -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close">&times;</span>
+        <img id="lightbox-img" src="" alt="Imagen ampliada">
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+        // --- 1. MOBILE MENU TOGGLE ---
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Cerrar menú al hacer clic en un enlace
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // --- 2. SCROLL REVEAL ANIMATIONS ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // Dejar de observar para que no se repita
+                }
+            });
+        }, {
+            threshold: 0.1, // Disparar cuando se vea el 10%
+            rootMargin: "0px 0px -50px 0px"
+        });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // --- 3. LIGHTBOX FUNCTIONALITY ---
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+
+        function openLightbox(element) {
+            const img = element.querySelector('img');
+            lightboxImg.src = img.src;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Evitar scroll
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto'; // Restaurar scroll
+        }
+
+        // Cerrar con tecla ESC
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape") {
+                closeLightbox();
+            }
+        });
+    </script>
+</body>
+</html>
